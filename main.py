@@ -28,6 +28,10 @@ def main():
     with open("/output/entry.txt", "rb") as f:
         data = f.read()
     assert data == text.encode("utf-8"), "written bytes differ from entry"
+    # Read it back as text too: the gate scores the file as UTF-8 text.
+    with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
+        back = f.read()
+    assert back == text, "read-back text differs from entry"
     mode = stat.S_IMODE(os.stat("/output/entry.txt").st_mode)
     assert mode == 0o644, "entry.txt mode is %o, expected 0644" % mode
     print("wrote /output/entry.txt (%d chars, sha256 %s)"
